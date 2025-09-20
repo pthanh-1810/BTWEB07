@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title th:text="#{iotstar.value.addCate}">Add/Edit Category</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f9fc;
+      margin: 0;
+      padding: 0;
+    }
+    header, footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+    h2 {
+      text-align: center;
+      color: #34495e;
+      margin-top: 20px;
+    }
+    .form-container {
+      max-width: 400px;
+      background: #fff;
+      padding: 20px 30px;
+      margin: 30px auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .form-container label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #555;
+    }
+    .form-container input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+    .form-container button {
+      background-color: #3498db;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .form-container button:hover {
+      background-color: #2980b9;
+    }
+    .form-container a {
+      margin-left: 10px;
+      text-decoration: none;
+      color: #555;
+    }
+    .form-container a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div th:replace="fragments/header :: fragment"></div>
+
+  <h2 th:text="#{iotstar.value.addCate}">Add Category</h2>
+
+  <div class="form-container">
+    <form th:action="@{/category/save}" th:object="${category}" method="post">
+      <input type="hidden" th:field="*{categoryId}" />
+      <div>
+        <label th:text="#{iotstar.value.name}">Name</label>
+        <input type="text" th:field="*{name}" required="required" />
+      </div>
+      <div>
+        <button type="submit" th:text="#{iotstar.value.save}">Save</button>
+        <a th:href="@{/categories}" th:text="#{iotstar.value.cancel}">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+  <div th:replace="fragments/footer :: fragment"></div>
+</body>
+</html>
